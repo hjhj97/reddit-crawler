@@ -1,0 +1,25 @@
+# Reddit Crawler Configuration
+
+# Target subreddits to crawl
+subreddits:
+  - kpopthoughts
+
+# Number of latest posts to collect
+posts_limit: 500
+
+# Comment collection depth limit (-1 for unlimited)
+comment_depth_limit: -1
+
+# Schedule settings
+schedule:
+  # Execution time (24-hour format)
+  time: "09:00"
+
+# File save settings
+output:
+  # Whether to save JSON files
+  save_json: true
+  # Whether to save CSV files
+  save_csv: true
+  # Whether to include timestamp in filenames
+  include_timestamp: true
