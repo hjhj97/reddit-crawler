@@ -177,17 +177,17 @@ Log files are saved daily in the `logs/` directory:
 - Collected data statistics
 - Errors and warnings
 
-## Topic Modeling Analysis
+## Data Analysis
 
-Provides topic analysis functionality to automatically identify main topics in crawled data.
+### 1. Topic Modeling Analysis
 
-### Installation
+Automatically identify main topics in crawled data.
+
+**Installation:**
 
 ```bash
 pip install -r requirements_analysis.txt
 ```
-
-### Usage
 
 **Basic usage:**
 
@@ -208,7 +208,7 @@ python3 analyzer.py data/json/your_data.json --visualize
 - `--language LANG`: Language setting (multilingual, korean, english)
 - `--top-n N`: Number of representative posts to display per topic (default: 3)
 
-### Example Results
+**Example Results:**
 
 ```
 📊 Topic Analysis Results
@@ -218,13 +218,91 @@ python3 analyzer.py data/json/your_data.json --visualize
    Representative posts:
      1. Who genuinely surprised you with improvements...
         👍 2 | 💬 4 | 👤 OkCauliflower7443
-
-📌 Topic 2 (28 posts)
-   Keywords: song, album, music, performance, best
-   Representative posts:
-     1. Hwasa's new song has me in tears
-        👍 75 | 💬 16 | 👤 mmmag46290
 ```
+
+---
+
+### 2. Controversy Analysis
+
+Identify controversial topics where opinions are sharply divided - perfect for finding debates, conflicts, and polarizing discussions.
+
+**What makes a post "controversial"?**
+
+- **Low upvote ratio** (~50% = most controversial, indicating divided votes)
+- **High discussion intensity** (many comments relative to score)
+- **Active engagement** (high total participation despite mixed reactions)
+
+**Installation:**
+
+```bash
+pip install -r requirements_analysis.txt
+```
+
+**Basic usage:**
+
+```bash
+python3 controversy_analyzer.py data/json/kpopthoughts_data_2025-10-19.json
+```
+
+**Advanced options:**
+
+```bash
+# Adjust controversy threshold (0-100, lower = more posts included)
+python3 controversy_analyzer.py data.json --min-controversy 40
+
+# Export controversial posts to CSV for further analysis
+python3 controversy_analyzer.py data.json --export controversial_topics.csv
+
+# Fine-tune display
+python3 controversy_analyzer.py data.json --min-controversy 50 --top-n 5
+```
+
+**Options:**
+
+- `--min-controversy N`: Minimum controversy score threshold (default: 30)
+- `--min-topic-size N`: Minimum number of posts per topic (default: 5)
+- `--language LANG`: Language setting (multilingual, korean, english)
+- `--top-n N`: Number of posts to display per topic (default: 3)
+- `--export FILE`: Export results to CSV file
+
+**Example Results:**
+
+```
+🔥 CONTROVERSIAL TOPICS ANALYSIS
+
+🔥 CONTROVERSY #1: Topic 8 (6 posts)
+   Average Controversy Score: 77.9/100
+   Keywords: nugu, feel, stan, groups, understand, hate, riize
+
+   📌 Most Controversial Posts:
+     1. is riize overhated or am i on the wrong side of the internet
+        🔥 Controversy: 84.8/100
+        👍 1 (↑51%) | 💬 68 comments
+        👤 u/ktor_7
+
+🔥 CONTROVERSY #2: Topic 5 (8 posts)
+   Average Controversy Score: 71.0/100
+   Keywords: gen, 4th, 5th, boy, groups, planet
+
+📊 SUMMARY
+Total controversial posts analyzed: 195
+Controversial topics discovered: 9
+Average controversy score: 63.2/100
+
+🏆 TOP 5 MOST CONTROVERSIAL POSTS (Overall):
+1. What it takes for a group to be seen as 'the top' group?
+   🔥 85.6/100 | 👍 0 (↑49%) | 💬 95
+2. Gnarly is a good song that does exactly what it's suppose to do.
+   🔥 85.1/100 | 👍 0 (↑48%) | 💬 107
+```
+
+**Key Features:**
+
+- Automatically detects posts with sharply divided opinions
+- Ranks topics by average controversy level
+- Shows upvote ratios and discussion metrics
+- Identifies heated debates and conflicts
+- Export functionality for deeper analysis
 
 ## Troubleshooting
 
